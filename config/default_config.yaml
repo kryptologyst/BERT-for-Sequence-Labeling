@@ -1,0 +1,29 @@
+# BERT Sequence Labeling Configuration
+
+model:
+  model_name: "dbmdz/bert-large-cased-finetuned-conll03-english"
+  device: null  # null for auto-detection
+  max_length: 512
+
+training:
+  output_dir: "./models/bert_ner"
+  num_train_epochs: 3
+  learning_rate: 2e-5
+  batch_size: 8
+  weight_decay: 0.01
+  warmup_steps: 500
+  logging_steps: 10
+  save_steps: 500
+  eval_steps: 500
+
+data:
+  dataset_name: "conll2003"
+  max_samples: null  # null for full dataset
+  test_size: 0.2
+  random_seed: 42
+
+app:
+  host: "0.0.0.0"
+  port: 8501
+  debug: false
+  title: "BERT Sequence Labeling"
